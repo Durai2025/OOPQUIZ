@@ -1,0 +1,88 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class FiveQuestionQuiz extends JFrame implements ActionListener {
+
+    // Questions and options
+    String[] questions = {
+        "1. What is the capital of India?",
+        "2. Which planet is known as the Red Planet?",
+        "3. What is the square root of 81?",
+        "4. Who painted the Mona Lisa?",
+        "5. Which language is used to style web pages?"
+    };
+
+    String[][] options = {
+        {"Delhi", "Mumbai", "Chennai", "Kolkata"},
+        {"Earth", "Venus", "Mars", "Jupiter"},
+        {"9", "8", "7", "6"},
+        {"Van Gogh", "Leonardo da Vinci", "Picasso", "Rembrandt"},
+        {"HTML", "Java", "CSS", "Python"}
+    };
+
+    String[] correctAnswers = {
+        "Delhi",
+        "Mars",
+        "9",
+        "Leonardo da Vinci",
+        "CSS"
+    };
+
+    int[] selectedAnswers = new int[5];
+    ButtonGroup[] buttonGroups = new ButtonGroup[5];
+
+    JPanel panel = new JPanel(new GridLayout(0, 1));
+    JButton submitButton = new JButton("Submit");
+
+    public FiveQuestionQuiz() {
+        setTitle("5-Question Quiz");
+        setSize(600, 600);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        for (int i = 0; i < questions.length; i++) {
+            JLabel qLabel = new JLabel(questions[i]);
+            qLabel.setFont(new Font("Arial", Font.BOLD, 14));
+            panel.add(qLabel);
+
+            buttonGroups[i] = new ButtonGroup();
+
+            for (int j = 0; j < 4; j++) {
+                JRadioButton optionBtn = new JRadioButton(options[i][j]);
+                int questionIndex = i;
+                int optionIndex = j;
+
+                optionBtn.addActionListener(e -> selectedAnswers[questionIndex] = optionIndex);
+                buttonGroups[i].add(optionBtn);
+                panel.add(optionBtn);
+            }
+        }
+
+        submitButton.addActionListener(this);
+        panel.add(submitButton);
+
+        add(new JScrollPane(panel));
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        int score = 0;
+
+        for (int i = 0; i < questions.length; i++) {
+            if (options[i][selectedAnswers[i]].equals(correctAnswers[i])) {
+                score++;
+            }
+        }
+
+        JOptionPane.showMessageDialog(this,
+                "You scored " + score + " out of " + questions.length,
+                "Result",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    public static void main(String[] args) {
+        new FiveQuestionQuiz();
+    }
+}
